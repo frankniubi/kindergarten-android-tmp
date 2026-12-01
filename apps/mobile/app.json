@@ -1,0 +1,67 @@
+{
+  "expo": {
+    "name": "Kindergarten",
+    "slug": "kindergarten",
+    "version": "1.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "kindergarten",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#000000"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "org.forfoxsakesantuary.kindergarten",
+      "infoPlist": {
+        "NSCameraUsageDescription": "用于拍摄宝宝课堂成长瞬间照片",
+        "NSPhotoLibraryUsageDescription": "用于从相册选择宝宝课堂照片生成反馈表",
+        "NSMicrophoneUsageDescription": "用于按住口述课堂观察并自动转写生成反馈",
+        "CFBundleDisplayName": "Kindergarten 成长档案",
+        "ITSAppUsesNonExemptEncryption": false,
+        "CFBundleName": "Kindergarten成长档案"
+      },
+      "buildNumber": "1"
+    },
+    "android": {
+      "package": "com.kindergarten.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#000000"
+      },
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.READ_MEDIA_IMAGES"
+      ],
+      "versionCode": 2
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "允许访问相册以选择宝宝课堂成长照片",
+          "cameraPermission": "允许使用相机拍摄宝宝课堂瞬间"
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "允许使用麦克风录下老师课堂观察口述"
+        }
+      ],
+      "./plugins/withCallCapture"
+    ],
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}
